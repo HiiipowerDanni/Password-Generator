@@ -1,0 +1,52 @@
+#Part A: Get words and symbols from the user to create a passphrase
+
+words = []  
+
+print("Enter words to use for the passphrase.")
+print("Type 'done' when you are finished.\n")
+
+while True:
+    word = input("Enter a word: ")
+
+    if word.lower() == "done":
+        break
+
+    words.append(word)
+
+# Get symbols from the user to use in the passphrase
+
+symbols_input = input("\nEnter symbols to use (example: ! @ # $): ")
+symbols = tuple(symbols_input.split())
+
+print("\nWords entered:", words)
+print("Symbols entered:", symbols)
+
+# Part B: Creating Function to generate passphrases for user
+
+import random
+
+def generate_passphrase(words, symbols, num_words, use_symbols):
+    passphrase_words = random.sample(words, num_words)
+    passphrase = "-".join(passphrase_words)
+
+    if use_symbols.lower() == "yes":
+        symbol = random.choice(symbols)
+        passphrase += symbol
+
+    return passphrase
+
+# Part C: Generate passphrases for user(s) and store them in a set
+
+num_passphrases = int(input("\nHow many passphrases would you like for me generate? "))
+num_words = int(input("How many words per passphrase to make it complex? "))
+use_symbols = input("Include symbols? (yes or no): ")
+
+passphrases = set()
+
+for i in range(num_passphrases):
+    phrase = generate_passphrase(words, symbols, num_words, use_symbols)
+    passphrases.add(phrase)
+
+print("\nGenerated Passphrases:")
+for p in passphrases:
+    print(p)
